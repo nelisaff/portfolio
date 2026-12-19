@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="nellisaff — сайты и Telegram-боты под ключ. Лендинги, боты автозаписи и веб-калькуляторы с живыми демо. Быстро и современно."
+    />
+    <meta name="theme-color" content="#130b07" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <title>nellisaff — сайты и Telegram-боты под ключ</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("nellisaff-theme") === "light") {
+            document.documentElement.setAttribute("data-theme", "light");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <div class="backdrop" aria-hidden="true">
+      <div class="aurora aurora-1"></div>
+      <div class="aurora aurora-2"></div>
+      <div class="aurora aurora-3"></div>
+      <div class="grid-lines"></div>
+      <div class="noise"></div>
+    </div>
+
+    <header class="header" id="header">
+      <div class="header-inner">
+        <a class="logo" href="#top" aria-label="nellisaff — на главную">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 2.5c.6 4.9 2.1 6.4 7 7-4.9.6-6.4 2.1-7 7-.6-4.9-2.1-6.4-7-7 4.9-.6 6.4-2.1 7-7Z"
+              />
+            </svg>
+          </span>
+          <span class="logo-text">nellisaff</span>
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Основная навигация">
+          <a class="nav-link" href="#services">Услуги</a>
+          <a class="nav-link" href="#portfolio">Работы</a>
+          <a class="nav-link" href="#process">Процесс</a>
+          <a
+            class="btn btn-primary btn-sm nav-cta"
+            href="https://t.me/nnellisaff"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+            Telegram
+          </a>
+        </nav>
+
+        <div class="header-tools">
+          <button
+            class="theme-btn"
+            id="themeBtn"
+            type="button"
+            aria-label="Включить светлую тему"
+            title="Светлая тема"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2.3M12 19.7V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.3M19.7 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z" />
+            </svg>
+          </button>
+          <button
+            class="menu-btn"
+            id="menuBtn"
+            type="button"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="nav"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="status-pill reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            открыт для новых проектов
+          </p>
+
+          <h1 class="reveal delay-1">
+            Создаю <span class="grad grad-warm">сайты</span> и
+            <span class="grad grad-mint">Telegram-ботов</span> под ключ
+          </h1>
+
+          <p class="lead reveal delay-2">
+            Быстро собираю современные цифровые решения: лендинги, боты и интерактивные
+            виджеты. Использую ИИ-инструменты, чтобы сократить сроки без потери качества.
+          </p>
+
+          <p class="typed-line reveal delay-2" aria-hidden="true">
+            <span class="typed-prompt">сейчас в работе</span>
+            <span class="typed-text" id="typed"></span><span class="typed-caret"></span>
+          </p>
+
+          <div class="hero-actions reveal delay-3">
+            <a class="btn btn-primary btn-lg" href="#portfolio">
+              Посмотреть работы
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+            <a
+              class="btn btn-ghost btn-lg"
+              href="https://t.me/nnellisaff"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+              Обсудить задачу
+            </a>
+          </div>
+
+          <ul class="hero-tags reveal delay-4" aria-label="Чем я занимаюсь">
+            <li>лендинги</li>
+            <li>Telegram-боты</li>
+            <li>веб-калькуляторы</li>
+            <li>правки и доработки</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal delay-2" id="heroVisual">
+          <div class="orbit-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="120" height="120">
+              <defs>
+                <path id="orbitPath" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" />
+              </defs>
+              <text class="orbit-text">
+                <textPath href="#orbitPath" startOffset="0">ЖИВЫЕ ДЕМО • ПОД КЛЮЧ • </textPath>
+              </text>
+            </svg>
+            <span class="orbit-core">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 2.5c.6 4.9 2.1 6.4 7 7-4.9.6-6.4 2.1-7 7-.6-4.9-2.1-6.4-7-7 4.9-.6 6.4-2.1 7-7Z"
+                />
+              </svg>
+            </span>
+          </div>
+
+          <div class="mock-parallax" data-parallax="0.03">
+            <div class="mock-window">
+              <div class="mock-bar">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mock-url">t.me/BarberBot · живое демо</span>
+                <span class="mock-live"><i aria-hidden="true"></i>live</span>
+              </div>
+              <div class="mock-chat" id="heroChat" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="float-layer layer-notify" data-parallax="0.06">
+            <div class="float-card float-notify" id="floatNotify" aria-hidden="true">
+              <span class="float-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m5 12 4.5 4.5L19 7" />
+                </svg>
+              </span>
+              <span class="float-copy">
+                <strong>Новая запись</strong>
+                <span>Стрижка · сегодня, 19:00</span>
+              </span>
+              <em>сейчас</em>
+            </div>
+          </div>
+
+          <div class="float-layer layer-price" data-parallax="0.04">
+            <div class="float-card float-price" aria-hidden="true">
+              <span>сайт под ключ</span>
+              <strong>от 4 000 ₽</strong>
+            </div>
+          </div>
+        </div>
+
+        <a class="scroll-hint" href="#services" aria-label="Листать вниз">
+          <span></span>
+        </a>
+      </section>
+
+      <div class="marquee-clip" aria-hidden="true">
+        <div class="marquee">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span>лендинги</span><b>✦</b><span>Telegram-боты</span><b>✦</b><span>веб-калькуляторы</span><b>✦</b><span>автозапись клиентов</span><b>✦</b><span>адаптивная вёрстка</span><b>✦</b><span>запуск под ключ</span><b>✦</b><span>правки и доработки</span><b>✦</b>
+            </div>
+            <div class="marquee-group">
+              <span>лендинги</span><b>✦</b><span>Telegram-боты</span><b>✦</b><span>веб-калькуляторы</span><b>✦</b><span>автозапись клиентов</span><b>✦</b><span>адаптивная вёрстка</span><b>✦</b><span>запуск под ключ</span><b>✦</b><span>правки и доработки</span><b>✦</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" id="services">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">услуги · прайс</p>
+            <h2>Услуги и <span class="grad grad-warm">прайс-лист</span></h2>
+          </div>
+          <p class="section-note">
+            Цены без скрытых условий: стоимость и сроки фиксируем до старта работ.
+          </p>
+        </div>
+
+        <div class="grid cards-4">
+          <article class="card spot reveal">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <path d="M3 9h18" />
+                  <path d="M8 14h5" />
+                </svg>
+              </span>
+              <span class="card-num">01</span>
+            </div>
+            <h3>Одностраничный сайт</h3>
+            <p class="price"><span>от</span> 4 000 ₽</p>
+            <p class="card-desc">Лендинг с адаптивной вёрсткой, формой заявки и публикацией в сети.</p>
+            <ul class="card-list">
+              <li>дизайн под ваш бизнес</li>
+              <li>удобно с телефона</li>
+              <li>запуск на хостинге</li>
+            </ul>
+            <a class="card-link" href="https://t.me/nnellisaff" target="_blank" rel="noopener noreferrer">
+              Заказать
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+          </article>
+
+          <article class="card featured spot reveal delay-1">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="8" width="16" height="11" rx="4" />
+                  <path d="M12 8V4" />
+                  <circle cx="12" cy="3.2" r="1" />
+                  <path d="M9 13h.01M15 13h.01" />
+                  <path d="M9 16.2c1.8 1.1 4.2 1.1 6 0" />
+                </svg>
+              </span>
+              <span class="card-num">02</span>
+            </div>
+            <div class="card-title-row">
+              <h3>Telegram-бот для бизнеса</h3>
+              <span class="hit">хит</span>
+            </div>
+            <p class="price"><span>от</span> 3 000 ₽</p>
+            <p class="card-desc">Запись клиентов, автоответы и уведомления под ваши задачи.</p>
+            <ul class="card-list">
+              <li>сценарий под процесс</li>
+              <li>кнопки и быстрые ответы</li>
+              <li>уведомления о заявках</li>
+            </ul>
+            <a class="card-link" href="https://t.me/nnellisaff" target="_blank" rel="noopener noreferrer">
+              Заказать
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+          </article>
+
+          <article class="card spot reveal delay-2">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="3" width="14" height="18" rx="3" />
+                  <path d="M8.5 7.5h7" />
+                  <path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" />
+                </svg>
+              </span>
+              <span class="card-num">03</span>
+            </div>
+            <h3>Веб-калькулятор</h3>
+            <p class="price"><span>от</span> 2 500 ₽</p>
+            <p class="card-desc">Интерактивный виджет: расчёт стоимости, квизы, мгновенный результат.</p>
+            <ul class="card-list">
+              <li>живой пересчёт</li>
+              <li>понятные шаги</li>
+              <li>заявка в один клик</li>
+            </ul>
+            <a class="card-link" href="https://t.me/nnellisaff" target="_blank" rel="noopener noreferrer">
+              Заказать
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+          </article>
+
+          <article class="card spot reveal delay-3">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+              </span>
+              <span class="card-num">04</span>
+            </div>
+            <h3>Правки и доработка</h3>
+            <p class="price"><span>от</span> 1 000 ₽</p>
+            <p class="card-desc">Быстрое исправление ошибок, вёрстки и логики готовых сайтов и ботов.</p>
+            <ul class="card-list">
+              <li>правки в день обращения</li>
+              <li>починю мобильную версию</li>
+              <li>ускорю загрузку</li>
+            </ul>
+            <a class="card-link" href="https://t.me/nnellisaff" target="_blank" rel="noopener noreferrer">
+              Заказать
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="portfolio">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">портфолио</p>
+            <h2>Работы, которые можно <span class="grad grad-mint">потрогать</span></h2>
+          </div>
+          <p class="section-note">
+            Три живых демо: откройте любое и нажмите на кнопки — всё работает прямо в браузере.
+          </p>
+        </div>
+
+        <div class="grid cards-3">
+          <article class="project spot reveal">
+            <a class="project-visual" href="demos/coffee.html" aria-label="Открыть демо: лендинг кофейни Aurelia Coffee">
+              <div class="art art-coffee" aria-hidden="true">
+                <span class="art-coffee-brand">AURELIA</span>
+                <span class="art-coffee-sub">local roast · coffee bar</span>
+                <span class="bean bean-1"></span>
+                <span class="bean bean-2"></span>
+                <span class="bean bean-3"></span>
+                <div class="cup">
+                  <span class="steam steam-1"></span>
+                  <span class="steam steam-2"></span>
+                  <span class="steam steam-3"></span>
+                  <span class="cup-handle"></span>
+                  <span class="cup-body"><i>A</i></span>
+                  <span class="saucer"></span>
+                </div>
+                <span class="art-tag">Flat White · 280 ₽</span>
+              </div>
+              <span class="project-index">01</span>
+              <span class="live-badge"><i aria-hidden="true"></i>живое демо</span>
+            </a>
+            <div class="project-body">
+              <div class="project-tags">
+                <span>лендинг</span>
+                <span>интерактивное меню</span>
+              </div>
+              <h3>Лендинг кофейни</h3>
+              <p>Сайт для локальной кофейни с интерактивным меню и акцентом на атмосферу.</p>
+              <div class="project-foot">
+                <a class="btn btn-soft btn-sm" href="demos/coffee.html">
+                  Открыть демо
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </a>
+                <span class="project-price">от 4 000 ₽</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project spot reveal delay-1">
+            <a class="project-visual" href="demos/barber.html" aria-label="Открыть демо: Telegram-бот барбершопа BarberBot">
+              <div class="art art-barber" aria-hidden="true">
+                <span class="art-barber-title">BARBERBOT</span>
+                <div class="mini-phone">
+                  <div class="mp-head">
+                    <span class="mp-avatar">B</span>
+                    <span>BarberBot</span>
+                    <i></i>
+                  </div>
+                  <div class="mp-body">
+                    <span class="mp-bubble left">Привет! Выберите услугу</span>
+                    <span class="mp-bubble right">Стрижка ✂</span>
+                    <span class="mp-bubble left">Алексей, сегодня 19:00?</span>
+                    <span class="mp-bubble left typing"><i></i><i></i><i></i></span>
+                  </div>
+                </div>
+                <span class="art-scissors">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <path d="M8.1 8.1 20 20" />
+                    <path d="M8.1 15.9 20 4" />
+                  </svg>
+                </span>
+                <span class="art-tag">Telegram-бот · автозапись</span>
+              </div>
+              <span class="project-index">02</span>
+              <span class="live-badge"><i aria-hidden="true"></i>живое демо</span>
+            </a>
+            <div class="project-body">
+              <div class="project-tags">
+                <span>Telegram-бот</span>
+                <span>запись клиентов</span>
+              </div>
+              <h3>Бот барбершопа</h3>
+              <p>Telegram-бот для автоматической записи клиентов: услуги, мастер, время.</p>
+              <div class="project-foot">
+                <a class="btn btn-soft btn-sm" href="demos/barber.html">
+                  Открыть демо
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </a>
+                <span class="project-price">от 3 000 ₽</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project spot reveal delay-2">
+            <a class="project-visual" href="demos/repair.html" aria-label="Открыть демо: калькулятор ремонта квартиры">
+              <div class="art art-repair" aria-hidden="true">
+                <span class="art-repair-title">РЕМОНТ ПОД КЛЮЧ</span>
+                <div class="rp-card">
+                  <div class="rp-row"><span>Площадь</span><strong>42 м²</strong></div>
+                  <div class="rp-bar"><i></i></div>
+                  <div class="rp-row"><span>Тип работ</span><strong>Капитальный</strong></div>
+                  <div class="rp-bar rp-bar-mint"><i></i></div>
+                  <div class="rp-row"><span>Материалы</span><strong>Комфорт</strong></div>
+                  <div class="rp-total"><span>Итого</span><strong>761 250 ₽</strong></div>
+                </div>
+                <span class="art-tag">онлайн-расчёт за секунду</span>
+              </div>
+              <span class="project-index">03</span>
+              <span class="live-badge"><i aria-hidden="true"></i>живое демо</span>
+            </a>
+            <div class="project-body">
+              <div class="project-tags">
+                <span>веб-калькулятор</span>
+                <span>мгновенный расчёт</span>
+              </div>
+              <h3>Калькулятор ремонта</h3>
+              <p>Расчёт стоимости ремонта квартиры по площади, типу работ и материалам.</p>
+              <div class="project-foot">
+                <a class="btn btn-soft btn-sm" href="demos/repair.html">
+                  Открыть демо
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                  </svg>
+                </a>
+                <span class="project-price">от 2 500 ₽</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="process">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">процесс</p>
+            <h2>Как строится <span class="grad grad-warm">работа</span></h2>
+          </div>
+          <p class="section-note">
+            Прозрачные шаги без лишней бюрократии: вы всегда знаете, что происходит и что дальше.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <div class="step-card">
+              <h3>Обсуждение задачи</h3>
+              <p>Коротко выясняем цель, сроки и формат результата.</p>
+            </div>
+          </li>
+          <li class="step reveal delay-1">
+            <span class="step-num">02</span>
+            <div class="step-card">
+              <h3>Прототип и согласование</h3>
+              <p>Показываю структуру и логику до начала полной сборки.</p>
+            </div>
+          </li>
+          <li class="step reveal delay-2">
+            <span class="step-num">03</span>
+            <div class="step-card">
+              <h3>Сборка и тестирование</h3>
+              <p>Делаю интерфейс, проверяю на телефоне и в разных браузерах.</p>
+            </div>
+          </li>
+          <li class="step reveal delay-3">
+            <span class="step-num">04</span>
+            <div class="step-card">
+              <h3>Запуск на хостинге</h3>
+              <p>Публикую сайт или бота и передаю доступы с инструкцией.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section section-contact" id="contact">
+        <div class="cta-band reveal">
+          <p class="kicker">начнём?</p>
+          <h2>Идея есть — <span class="grad grad-warm">соберу под ключ</span></h2>
+          <p class="cta-text">
+            Напишите в Telegram: обсудим задачу, сроки и стоимость. Небольшие правки —
+            от 1 000 ₽, первый шаг ничего не стоит.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="https://t.me/nnellisaff" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+              Написать в Telegram
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#portfolio">Посмотреть демо</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="logo" href="#top" aria-label="nellisaff — наверх">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 2.5c.6 4.9 2.1 6.4 7 7-4.9.6-6.4 2.1-7 7-.6-4.9-2.1-6.4-7-7 4.9-.6 6.4-2.1 7-7Z"
+                />
+              </svg>
+            </span>
+            <span class="logo-text">nellisaff</span>
+          </a>
+          <p>Сайты и Telegram-боты под ключ</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="#services">Услуги</a>
+          <a href="#portfolio">Работы</a>
+          <a href="#process">Процесс</a>
+          <a href="https://github.com/nelisaff" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+
+        <div class="footer-cta">
+          <a class="btn btn-primary" href="https://t.me/nnellisaff" target="_blank" rel="noopener noreferrer">
+            Написать в Telegram
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 nellisaff</span>
+        <span>Сделано с вниманием к деталям</span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
