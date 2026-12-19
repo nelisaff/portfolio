@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="BarberBot — живое демо Telegram-бота для автозаписи в барбершоп: услуга, мастер, дата и время в одном чате." />
+    <meta name="theme-color" content="#07100e" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <title>BarberBot — живое демо Telegram-бота | nellisaff</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("nellisaff-theme") === "light") {
+            document.documentElement.setAttribute("data-theme", "light");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="barber.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <span class="glow glow-1"></span>
+      <span class="glow glow-2"></span>
+      <span class="glow glow-3"></span>
+      <span class="grid"></span>
+    </div>
+
+    <header class="topbar">
+      <a class="pill-link" href="../index.html#portfolio">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        Все работы
+      </a>
+      <span class="demo-label"><i aria-hidden="true"></i>живое демо · Telegram-бот</span>
+      <div class="top-actions">
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Включить светлую тему" title="Светлая тема">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.3M12 19.7V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.3M19.7 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"/></svg>
+        </button>
+        <button class="pill-btn" id="resetBtn" type="button" aria-label="Сбросить чат и начать заново">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Сбросить чат</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="intro">
+        <p class="eyebrow">Telegram-бот · автозапись</p>
+        <h1>Barber<span class="grad">Bot</span></h1>
+        <p class="tagline">Запись в барбершоп без звонков и переписок — за минуту прямо в чате.</p>
+        <p class="desc">Нажмите на кнопки в чате: бот проведёт по шагам — услуга, мастер, дата и время — и подтвердит запись.</p>
+
+        <ul class="features">
+          <li>
+            <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+            <div><strong>Автозапись 24/7</strong><span>клиент выбирает услугу и время сам</span></div>
+          </li>
+          <li>
+            <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+            <div><strong>Мгновенное подтверждение</strong><span>карточка записи появляется в чате</span></div>
+          </li>
+          <li>
+            <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+            <div><strong>Уведомления</strong><span>администратор видит заявку сразу</span></div>
+          </li>
+          <li>
+            <span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+            <div><strong>Гибкий сценарий</strong><span>услуги, мастера и тексты под ваш бизнес</span></div>
+          </li>
+        </ul>
+
+        <div class="flow-card">
+          <div class="flow-head"><span>Шаги записи</span><span id="flowStatus">выберите услугу</span></div>
+          <ol class="flow" id="flow">
+            <li data-step="service"><i></i><span>Услуга</span></li>
+            <li data-step="master"><i></i><span>Мастер</span></li>
+            <li data-step="date"><i></i><span>Время</span></li>
+            <li data-step="done"><i></i><span>Готово</span></li>
+          </ol>
+        </div>
+
+        <div class="intro-actions">
+          <a class="btn btn-primary" href="https://t.me/nnellisaff" target="_blank" rel="noopener noreferrer">
+            Хочу такого бота
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="../index.html#portfolio">Все демо</a>
+        </div>
+      </section>
+
+      <section class="phone-wrap" aria-label="Демо Telegram-бота BarberBot">
+        <span class="phone-glow" aria-hidden="true"></span>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="statusbar">
+              <span class="time" id="clock">21:07</span>
+              <span class="island" aria-hidden="true"></span>
+              <span class="status-icons" aria-hidden="true">
+                <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/></svg>
+                <svg width="15" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4 6.8a6 6 0 0 1 8 0"/><path d="M6.5 9.3a2.6 2.6 0 0 1 3 0"/></svg>
+                <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="3" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.6" fill="currentColor"/><path d="M23 4v4" stroke="currentColor" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+
+            <div class="push" id="push" role="status" aria-live="polite">
+              <span class="push-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20"/><path d="M8.1 15.9 20 4"/></svg>
+              </span>
+              <span class="push-copy"><strong>BarberBot</strong><span id="pushText">Запись подтверждена</span></span>
+              <em>сейчас</em>
+            </div>
+
+            <div class="chat-head">
+              <span class="avatar" aria-hidden="true">B<span class="avatar-dot"></span></span>
+              <span class="chat-id"><strong>BarberBot</strong><span>бот · онлайн</span></span>
+              <span class="head-menu" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+              </span>
+            </div>
+
+            <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Чат с ботом BarberBot"></div>
+
+            <form class="composer" id="composer" autocomplete="off">
+              <span class="comp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.2-9.19a4 4 0 0 1 5.65 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              </span>
+              <input id="msgInput" type="text" placeholder="Напишите сообщение…" aria-label="Сообщение боту" maxlength="120" />
+              <button class="send-btn" id="sendBtn" type="submit" aria-label="Отправить сообщение">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+        <p class="phone-caption">Выберите вариант кнопкой или напишите боту в поле ввода</p>
+      </section>
+    </main>
+
+    <footer class="demo-footer">
+      <span>Демо для портфолио: цены, мастера и адрес вымышлены.</span>
+      <span>Нужен такой бот? <a href="https://t.me/nnellisaff" target="_blank" rel="noopener noreferrer">Напишите в Telegram</a></span>
+    </footer>
+
+    <script src="barber.js"></script>
+  </body>
+</html>

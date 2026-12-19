@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Калькулятор ремонта квартиры — живое демо веб-калькулятора: площадь, тип работ и материалы с мгновенным расчётом." />
+    <meta name="theme-color" content="#140d09" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <title>Калькулятор ремонта — живое демо | nellisaff</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("nellisaff-theme") === "light") {
+            document.documentElement.setAttribute("data-theme", "light");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <style>
+      :root {
+        --bg: #140d09;
+        --panel: rgba(255, 228, 198, 0.055);
+        --line: rgba(255, 204, 154, 0.17);
+        --line-strong: rgba(255, 190, 120, 0.45);
+        --text: #fff5e9;
+        --body: #f2d8bd;
+        --soft: #deb992;
+        --amber: #ffb057;
+        --coral: #ff6a4d;
+        --mint: #7ff0d5;
+        --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
+        --font-body: "Manrope", system-ui, sans-serif;
+        --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0; min-height: 100vh; font-family: var(--font-body); color: var(--text); background: var(--bg);
+        line-height: 1.55; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      button, input { font: inherit; color: inherit; }
+      h1, h2, h3, p, ul, dl, dd { margin: 0; }
+      svg { display: block; }
+      ::selection { background: var(--amber); color: #2a1206; }
+      a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+      .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+        background: radial-gradient(900px 560px at 10% -5%, rgba(120, 64, 26, 0.62), transparent 62%),
+          radial-gradient(760px 560px at 96% 90%, rgba(127, 240, 213, 0.14), transparent 60%),
+          linear-gradient(180deg, #1e130b 0%, #140d09 55%, #100a07 100%); }
+      .glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; }
+      .g1 { top: -200px; left: -140px; width: 580px; height: 580px; background: rgba(255, 160, 72, 0.42); animation: drift 20s ease-in-out infinite alternate; }
+      .g2 { bottom: -240px; right: -160px; width: 520px; height: 520px; background: rgba(255, 106, 77, 0.22); animation: drift 24s ease-in-out infinite alternate-reverse; }
+      .topbar { width: min(1080px, 100%); margin: auto; padding: 20px 24px 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .back { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px;
+        background: rgba(255, 228, 198, 0.06); border: 1px solid var(--line); font-size: 13px; font-weight: 700;
+        transition: background .25s, border-color .25s, transform .25s var(--ease); }
+      .back:hover { background: rgba(255, 176, 87, 0.14); border-color: var(--line-strong); transform: translateX(-2px); }
+      .brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-display); font-weight: 600; font-size: 13.5px; }
+      .brand-mark { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; color: #2a1206;
+        background: linear-gradient(140deg, #ffd79b, #e7923b 65%, #b5561d); box-shadow: 0 6px 18px rgba(255, 140, 60, 0.35); }
+      .demo-badge { padding: 6px 12px; border-radius: 999px; background: rgba(255, 176, 87, 0.1); border: 1px solid rgba(255, 176, 87, 0.3);
+        color: #ffd08f; font-size: 12px; font-weight: 700; }
+      .top-right { display: flex; align-items: center; gap: 8px; }
+      .theme-btn { position: relative; width: 38px; height: 38px; flex: none; padding: 0; border-radius: 50%; border: 1px solid var(--line);
+        background: rgba(255, 228, 198, 0.06); color: var(--text); cursor: pointer; display: grid; place-items: center; overflow: hidden;
+        transition: border-color .25s ease, background .25s ease, transform .3s var(--ease); }
+      .theme-btn:hover { border-color: var(--line-strong); background: rgba(255, 176, 87, 0.14); transform: translateY(-2px); }
+      .theme-btn:active { transform: scale(0.94); }
+      .theme-btn svg { position: absolute; transition: transform .5s var(--ease), opacity .3s ease; }
+      .theme-btn .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+      .theme-btn .icon-moon { opacity: 0; transform: rotate(-80deg) scale(0.4); }
+      html[data-theme="light"] .theme-btn .icon-sun { opacity: 0; transform: rotate(80deg) scale(0.4); }
+      html[data-theme="light"] .theme-btn .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+      .wrap { width: min(1080px, 100%); margin: auto; padding: 0 24px 44px; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
+        background: rgba(255, 176, 87, 0.1); border: 1px solid rgba(255, 176, 87, 0.3); color: #ffd08f; font-size: 12px; font-weight: 700; }
+      .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px rgba(255, 176, 87, .8); }
+      .grad { background: linear-gradient(100deg, #ffe2a6, #ffb057 38%, #ff7d4a 78%, #ff6a4d); background-size: 200% 100%;
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--amber);
+        animation: gradShift 6s ease-in-out infinite alternate; }
+      .hero { padding: clamp(36px, 5.5vw, 66px) 0 30px; max-width: 720px; }
+      .hero h1 { margin-top: 16px; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4.6vw, 3.4rem);
+        line-height: 1.08; letter-spacing: -0.035em; }
+      .lead { margin-top: 16px; color: var(--body); font-size: clamp(1rem, 1.25vw, 1.1rem); line-height: 1.65; max-width: 36rem; }
+      .calc-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 18px; align-items: stretch; }
+      .form-panel { padding: clamp(18px, 2.6vw, 28px); border-radius: 26px; border: 1px solid var(--line);
+        background: linear-gradient(165deg, rgba(255, 228, 198, 0.075), rgba(255, 228, 198, 0.028));
+        box-shadow: 0 24px 55px rgba(0, 0, 0, 0.3); display: grid; gap: 26px; }
+      .block { border: 0; margin: 0; padding: 0; min-width: 0; }
+      .legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 14px; font-family: var(--font-display);
+        font-weight: 600; font-size: 0.96rem; color: var(--text); }
+      .step-no { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; font-size: 0.68rem; font-weight: 700;
+        color: #ffd08f; background: rgba(255, 176, 87, 0.12); border: 1px solid rgba(255, 176, 87, 0.3); flex: none; }
+      .legend-hint { margin-left: auto; font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--soft); }
+      /* Area */
+      .area-row { display: flex; align-items: center; gap: 14px; }
+      .range-wrap { position: relative; flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; }
+      .range-wrap::before { content: ""; position: absolute; left: 0; right: 0; height: 8px; border-radius: 999px;
+        background: linear-gradient(90deg, #ffb057 0%, #ff7d4a var(--fill, 20%), rgba(255, 228, 198, 0.13) var(--fill, 20%)); }
+      input[type="range"] { position: relative; z-index: 1; width: 100%; margin: 0; height: 34px; background: transparent;
+        -webkit-appearance: none; appearance: none; cursor: pointer; }
+      input[type="range"]::-webkit-slider-runnable-track { height: 8px; background: transparent; }
+      input[type="range"]::-moz-range-track { height: 8px; background: transparent; }
+      input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%;
+        background: radial-gradient(circle at 34% 30%, #fff3e0, #ffc477 55%, #e2802f); border: 2px solid #fff5e9;
+        box-shadow: 0 0 0 5px rgba(255, 176, 87, 0.2), 0 6px 16px rgba(0, 0, 0, 0.4); transition: transform .2s var(--ease), box-shadow .2s; }
+      input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%;
+        background: radial-gradient(circle at 34% 30%, #fff3e0, #ffc477 55%, #e2802f); border: 2px solid #fff5e9;
+        box-shadow: 0 0 0 5px rgba(255, 176, 87, 0.2), 0 6px 16px rgba(0, 0, 0, 0.4); transition: transform .2s var(--ease), box-shadow .2s; }
+      input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.1); box-shadow: 0 0 0 7px rgba(255, 176, 87, 0.24), 0 8px 20px rgba(0, 0, 0, 0.45); }
+      input[type="range"]:active::-webkit-slider-thumb { transform: scale(0.98); }
+      input[type="range"]:focus-visible { outline: none; }
+      input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px #140d09, 0 0 0 6px var(--mint); }
+      .area-num { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; height: 46px; border-radius: 14px;
+        background: rgba(255, 228, 198, 0.07); border: 1px solid var(--line); transition: border-color .2s, background .2s; }
+      .area-num:focus-within { border-color: rgba(255, 176, 87, 0.6); background: rgba(255, 176, 87, 0.1); }
+      .area-num input { width: 54px; border: 0; background: transparent; outline: none; text-align: right; font-family: var(--font-display);
+        font-weight: 700; font-size: 1.05rem; color: var(--text); -moz-appearance: textfield; }
+      .area-num input::-webkit-outer-spin-button, .area-num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+      .area-num span { color: var(--soft); font-size: 13px; font-weight: 700; }
+      .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+      .preset { padding: 6px 12px; border-radius: 999px; background: rgba(255, 228, 198, 0.05); border: 1px solid var(--line);
+        color: var(--body); font-size: 12px; font-weight: 700; cursor: pointer; transition: all .22s var(--ease); }
+      .preset:hover { border-color: var(--line-strong); color: #fff1dc; transform: translateY(-1px); }
+      .preset.active { background: rgba(255, 176, 87, 0.16); border-color: rgba(255, 176, 87, 0.6); color: #fff1dc; }
+      /* Work options */
+      .work-options { display: grid; gap: 9px; }
+      .work-opt { position: relative; display: block; cursor: pointer; }
+      .work-opt input, .mat-opt input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+      .wo-card { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; padding: 14px 16px; border-radius: 17px;
+        border: 1px solid var(--line); background: rgba(255, 228, 198, 0.04);
+        transition: border-color .25s, background .25s, transform .25s var(--ease), box-shadow .25s; }
+      .work-opt:hover .wo-card { border-color: var(--line-strong); background: rgba(255, 228, 198, 0.07); transform: translateY(-1px); }
+      .wo-top { display: flex; align-items: center; gap: 8px; }
+      .wo-name { font-family: var(--font-display); font-weight: 600; font-size: 0.93rem; color: var(--text); }
+      .wo-desc { grid-column: 1; color: var(--body); font-size: 0.83rem; line-height: 1.45; }
+      .wo-rate { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-display); font-weight: 700;
+        font-size: 0.82rem; color: #ffd39e; white-space: nowrap; }
+      .wo-mark { width: 20px; height: 20px; flex: none; border-radius: 50%; display: grid; place-items: center; margin-left: auto;
+        border: 1.5px solid rgba(255, 205, 150, 0.4); color: transparent; transition: all .25s var(--ease); }
+      .wo-mark svg { width: 11px; height: 11px; }
+      .work-opt input:checked + .wo-card { border-color: rgba(255, 176, 87, 0.68);
+        background: linear-gradient(165deg, rgba(255, 176, 87, 0.2), rgba(255, 106, 77, 0.07));
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 176, 87, 0.14); transform: translateY(-1px); }
+      .work-opt input:checked + .wo-card .wo-mark { background: linear-gradient(140deg, #ffc97d, #ff8a45); border-color: #ffd9a6; color: #2a1206; }
+      .work-opt input:focus-visible + .wo-card { outline: 2px solid var(--mint); outline-offset: 3px; }
+      /* Materials */
+      .mat-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .mat-opt { position: relative; display: block; cursor: pointer; }
+      .mat-pill { display: grid; gap: 2px; justify-items: center; text-align: center; padding: 12px 8px; border-radius: 15px;
+        border: 1px solid var(--line); background: rgba(255, 228, 198, 0.04); transition: all .25s var(--ease); }
+      .mat-name { font-weight: 800; font-size: 0.9rem; color: var(--text); }
+      .mat-mult { color: var(--soft); font-size: 11.5px; font-weight: 600; }
+      .mat-opt:hover .mat-pill { border-color: var(--line-strong); background: rgba(255, 228, 198, 0.07); }
+      .mat-opt input:checked + .mat-pill { border-color: rgba(127, 240, 213, 0.62); background: linear-gradient(165deg, rgba(127, 240, 213, 0.18), rgba(127, 240, 213, 0.05));
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(127, 240, 213, 0.14); }
+      .mat-opt input:checked + .mat-pill .mat-mult { color: #c9fff2; }
+      .mat-opt input:focus-visible + .mat-pill { outline: 2px solid var(--mint); outline-offset: 3px; }
+      /* Result */
+      .result { position: sticky; top: 20px; align-self: start; overflow: hidden; padding: clamp(20px, 2.6vw, 28px); border-radius: 26px;
+        border: 1px solid rgba(255, 190, 120, 0.34);
+        background: radial-gradient(circle at 86% 4%, rgba(255, 170, 80, 0.3), transparent 52%), linear-gradient(160deg, #2d1a0f, #1a0f09 62%, #1f120b);
+        box-shadow: 0 30px 65px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07); display: grid; gap: 13px; }
+      .result::before { content: ""; position: absolute; top: -40%; right: -30%; width: 360px; height: 360px; border-radius: 50%;
+        background: conic-gradient(from 0deg, transparent, rgba(255, 176, 87, 0.2), transparent 35%, rgba(127, 240, 213, 0.14), transparent 70%);
+        filter: blur(34px); animation: spin 22s linear infinite; pointer-events: none; }
+      .result > * { position: relative; }
+      .result-label { color: var(--body); font-size: 13px; font-weight: 700; letter-spacing: 0.01em; }
+      .sum { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.1; letter-spacing: -0.035em;
+        background: linear-gradient(100deg, #fff0d6, #ffbf6f 45%, #ff8450); -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: #ffcf94; font-variant-numeric: tabular-nums; transform-origin: left center; }
+      .sum.bump { animation: bump .42s var(--ease); }
+      .result-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .result-chips span { padding: 5px 10px; border-radius: 999px; background: rgba(255, 228, 198, 0.07); border: 1px solid var(--line);
+        color: var(--body); font-size: 11.5px; font-weight: 700; }
+      .bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: rgba(255, 228, 198, 0.1); }
+      .bar i { display: block; height: 100%; transition: width .45s var(--ease); }
+      .bar-works { background: linear-gradient(90deg, #ffb057, #ff7d4a); }
+      .bar-materials { background: linear-gradient(90deg, #7ff0d5, #3fc8ad); }
+      .breakdown { display: grid; gap: 9px; padding: 13px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .breakdown div { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.9rem; }
+      .breakdown dt { display: inline-flex; align-items: center; gap: 8px; color: var(--body); }
+      .breakdown dd { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+      .dot-works { background: linear-gradient(135deg, #ffb057, #ff7d4a); }
+      .dot-mat { background: linear-gradient(135deg, #7ff0d5, #3fc8ad); }
+      .result-note { color: var(--soft); font-size: 11.5px; line-height: 1.5; }
+      .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 4px; }
+      .result-actions .btn { padding-inline: 12px; text-align: center; white-space: normal; line-height: 1.25; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 11px 18px; border-radius: 999px;
+        font-weight: 700; font-size: 0.9rem; border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+        transition: transform .3s var(--ease), box-shadow .3s, background .25s, border-color .25s; }
+      .btn svg { transition: transform .3s var(--ease); }
+      .btn:hover { transform: translateY(-2px); }
+      .btn:hover svg { transform: translateX(3px); }
+      .btn-primary { color: #fff8ee; background: linear-gradient(135deg, #c94d16, #b23c10 48%, #a1340c); border-color: rgba(255, 196, 140, 0.42);
+        box-shadow: 0 10px 28px rgba(255, 110, 45, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.26); }
+      .btn-primary:hover { box-shadow: 0 16px 38px rgba(255, 112, 45, 0.48); }
+      .btn-ghost { background: rgba(255, 228, 198, 0.06); border-color: var(--line-strong); color: var(--text); }
+      .btn-ghost:hover { background: rgba(255, 228, 198, 0.12); border-color: var(--amber); }
+      .foot { width: min(1080px, 100%); margin: 26px auto 0; padding: 18px 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px;
+        border-top: 1px solid var(--line); color: var(--soft); font-size: 12px; }
+      .foot a { color: #ffd08f; font-weight: 700; }
+      @keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(60px, 50px, 0) scale(1.12); } }
+      @keyframes gradShift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.045); } 100% { transform: scale(1); } }
+      @media (max-width: 860px) {
+        .calc-grid { grid-template-columns: 1fr; }
+        .result { position: relative; top: auto; }
+      }
+      @media (max-width: 640px) {
+        .topbar { padding: 14px 16px 4px; }
+        .brand { font-size: 12px; }
+        .brand-mark { width: 26px; height: 26px; border-radius: 8px; }
+        .demo-badge { display: none; }
+        .wrap { padding: 0 16px 32px; }
+        .form-panel, .result { border-radius: 22px; }
+        .wo-card { grid-template-columns: 1fr; }
+        .wo-rate { grid-column: 1; grid-row: auto; align-self: start; }
+        .wo-mark { position: absolute; right: 14px; top: 14px; }
+        .wo-top { padding-right: 26px; }
+        .mat-pill { padding: 11px 4px; }
+        .mat-name { font-size: 0.82rem; }
+        .mat-mult { font-size: 10.5px; }
+        .area-row { gap: 10px; }
+        .area-num { padding: 0 10px; }
+        .foot { padding: 16px 16px 28px; }
+      }
+      /* Light theme */
+      html[data-theme="light"] { color-scheme: light; --bg: #f6ede1; --line: rgba(100, 54, 22, 0.17); --line-strong: rgba(160, 80, 25, 0.42);
+        --text: #2b180d; --body: #4c2e19; --soft: #765134; --amber: #c9500f; --coral: #d94a2b; --mint: #0c7c69; }
+      html[data-theme="light"] body { background: var(--bg); }
+      html[data-theme="light"] ::selection { background: #c9500f; color: #fff8ee; }
+      html[data-theme="light"] .bg { background: radial-gradient(900px 560px at 10% -5%, rgba(255, 178, 104, 0.42), transparent 62%),
+        radial-gradient(760px 560px at 96% 90%, rgba(127, 240, 213, 0.26), transparent 60%),
+        linear-gradient(180deg, #fbf4ea 0%, #f6ede1 55%, #f1e5d5 100%); }
+      html[data-theme="light"] .glow { opacity: .6; }
+      html[data-theme="light"] .back { background: rgba(255, 252, 247, 0.68); color: var(--text); border-color: var(--line); box-shadow: 0 6px 18px rgba(100, 55, 20, 0.08); }
+      html[data-theme="light"] .back:hover { background: #fffaf3; border-color: var(--line-strong); }
+      html[data-theme="light"] .brand { color: var(--text); }
+      html[data-theme="light"] .demo-badge { background: rgba(201, 80, 15, 0.1); border-color: rgba(201, 80, 15, 0.3); color: #9c3f0d; }
+      html[data-theme="light"] .theme-btn { background: rgba(255, 252, 247, 0.68); border-color: var(--line); box-shadow: 0 6px 18px rgba(100, 55, 20, 0.08); }
+      html[data-theme="light"] .theme-btn:hover { background: #fffaf3; border-color: var(--line-strong); }
+      html[data-theme="light"] .eyebrow { background: rgba(201, 80, 15, 0.1); border-color: rgba(201, 80, 15, 0.3); color: #9c3f0d; }
+      html[data-theme="light"] .grad { background-image: linear-gradient(100deg, #a83a0b, #c9500f 38%, #dd6418 78%, #b8430d); color: #c9500f; }
+      html[data-theme="light"] .form-panel { background: linear-gradient(165deg, rgba(255, 252, 247, 0.9), rgba(255, 247, 238, 0.55)); border-color: var(--line);
+        box-shadow: 0 24px 55px rgba(100, 55, 20, 0.1); }
+      html[data-theme="light"] .step-no { color: #9c3f0d; background: rgba(201, 80, 15, 0.1); border-color: rgba(201, 80, 15, 0.28); }
+      html[data-theme="light"] .range-wrap::before { background: linear-gradient(90deg, #c9500f 0%, #e36a20 var(--fill, 20%), rgba(100, 54, 22, 0.14) var(--fill, 20%)); }
+      html[data-theme="light"] input[type="range"]::-webkit-slider-thumb { border-color: #fffaf3; box-shadow: 0 0 0 5px rgba(201, 80, 15, 0.18), 0 6px 14px rgba(100, 55, 20, 0.3); }
+      html[data-theme="light"] input[type="range"]::-moz-range-thumb { border-color: #fffaf3; box-shadow: 0 0 0 5px rgba(201, 80, 15, 0.18), 0 6px 14px rgba(100, 55, 20, 0.3); }
+      html[data-theme="light"] input[type="range"]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 7px rgba(201, 80, 15, 0.22), 0 8px 18px rgba(100, 55, 20, 0.34); }
+      html[data-theme="light"] input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px #f6ede1, 0 0 0 6px var(--mint); }
+      html[data-theme="light"] .area-num { background: rgba(255, 255, 255, 0.68); border-color: var(--line); }
+      html[data-theme="light"] .area-num:focus-within { border-color: rgba(201, 80, 15, 0.55); background: #fff; }
+      html[data-theme="light"] .area-num input { color: var(--text); }
+      html[data-theme="light"] .area-num span { color: var(--soft); }
+      html[data-theme="light"] .preset { background: rgba(255, 252, 247, 0.62); border-color: var(--line); color: var(--body); }
+      html[data-theme="light"] .preset:hover { border-color: var(--line-strong); color: #8f370c; }
+      html[data-theme="light"] .preset.active { background: rgba(201, 80, 15, 0.13); border-color: rgba(201, 80, 15, 0.55); color: #8f370c; }
+      html[data-theme="light"] .wo-card { border-color: var(--line); background: rgba(255, 252, 247, 0.72); }
+      html[data-theme="light"] .work-opt:hover .wo-card { border-color: var(--line-strong); background: #fffaf3; }
+      html[data-theme="light"] .wo-name { color: var(--text); }
+      html[data-theme="light"] .wo-desc { color: var(--body); }
+      html[data-theme="light"] .wo-rate { color: #a53f0c; }
+      html[data-theme="light"] .wo-mark { border-color: rgba(150, 80, 30, 0.4); }
+      html[data-theme="light"] .work-opt input:checked + .wo-card { border-color: rgba(201, 80, 15, 0.62);
+        background: linear-gradient(165deg, rgba(255, 182, 100, 0.42), rgba(255, 244, 230, 0.78));
+        box-shadow: 0 12px 28px rgba(100, 55, 20, 0.12), 0 0 0 1px rgba(201, 80, 15, 0.1); }
+      html[data-theme="light"] .work-opt input:checked + .wo-card .wo-mark { background: linear-gradient(140deg, #e0621c, #b8430d); border-color: #d95a14; color: #fff8ee; }
+      html[data-theme="light"] .mat-pill { border-color: var(--line); background: rgba(255, 252, 247, 0.72); }
+      html[data-theme="light"] .mat-opt:hover .mat-pill { border-color: var(--line-strong); background: #fffaf3; }
+      html[data-theme="light"] .mat-name { color: var(--text); }
+      html[data-theme="light"] .mat-mult { color: var(--soft); }
+      html[data-theme="light"] .mat-opt input:checked + .mat-pill { border-color: rgba(12, 124, 105, 0.55);
+        background: linear-gradient(165deg, rgba(127, 240, 213, 0.34), rgba(240, 250, 247, 0.82));
+        box-shadow: 0 10px 24px rgba(16, 70, 60, 0.1), 0 0 0 1px rgba(12, 124, 105, 0.1); }
+      html[data-theme="light"] .mat-opt input:checked + .mat-pill .mat-mult { color: #0b5f52; }
+      html[data-theme="light"] .result { border-color: rgba(201, 80, 15, 0.3);
+        background: radial-gradient(circle at 86% 4%, rgba(255, 176, 87, 0.42), transparent 52%), linear-gradient(160deg, #fffaf3, #f9ecdd 62%, #f7e5d3);
+        box-shadow: 0 30px 65px rgba(100, 55, 20, 0.15), inset 0 1px 0 #fff; }
+      html[data-theme="light"] .result::before { background: conic-gradient(from 0deg, transparent, rgba(255, 160, 70, 0.26), transparent 35%, rgba(12, 124, 105, 0.14), transparent 70%); }
+      html[data-theme="light"] .result-label { color: var(--body); }
+      html[data-theme="light"] .sum { background-image: linear-gradient(100deg, #9c3f0d, #c9500f 45%, #db6318); color: #c9500f; }
+      html[data-theme="light"] .result-chips span { background: rgba(255, 255, 255, 0.62); border-color: var(--line); color: var(--body); }
+      html[data-theme="light"] .bar { background: rgba(100, 54, 22, 0.12); }
+      html[data-theme="light"] .breakdown { border-color: var(--line); }
+      html[data-theme="light"] .breakdown dt { color: var(--body); }
+      html[data-theme="light"] .breakdown dd { color: var(--text); }
+      html[data-theme="light"] .result-note { color: var(--soft); }
+      html[data-theme="light"] .btn-ghost { background: rgba(255, 255, 255, 0.68); border-color: var(--line-strong); color: var(--text); }
+      html[data-theme="light"] .btn-ghost:hover { background: #fffaf3; border-color: var(--amber); }
+      html[data-theme="light"] .foot { border-top-color: var(--line); color: var(--soft); }
+      html[data-theme="light"] .foot a { color: #a53f0c; }
+      @media (max-width: 430px) { .brand-text { display: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span></div>
+
+    <header class="topbar">
+      <a class="back" href="../index.html#portfolio">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        Все работы
+      </a>
+      <span class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>
+        </span>
+        <span class="brand-text">Калькулятор ремонта</span>
+      </span>
+      <div class="top-right">
+        <span class="demo-badge">демо · веб-калькулятор</span>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Включить светлую тему" title="Светлая тема">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.3M12 19.7V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.3M19.7 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.8 6.8 0 0 0 10.8 10.8Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">веб-калькулятор · демо</p>
+        <h1>Калькулятор <span class="grad">ремонта</span></h1>
+        <p class="lead">Демо-калькулятор: площадь, тип работ и уровень материалов. Двигайте ползунок и переключайте варианты — сумма пересчитается мгновенно.</p>
+      </section>
+
+      <div class="calc-grid">
+        <form class="form-panel" id="form" novalidate>
+          <fieldset class="block">
+            <legend class="legend"><span class="step-no">01</span> Площадь квартиры <span class="legend-hint" id="areaHint">42 м²</span></legend>
+            <div class="area-row">
+              <div class="range-wrap" id="rangeWrap">
+                <input type="range" id="areaRange" min="10" max="200" step="1" value="42" aria-label="Площадь квартиры, квадратные метры" />
+              </div>
+              <label class="area-num">
+                <input type="number" id="areaInput" min="10" max="200" step="1" value="42" inputmode="numeric" aria-label="Площадь квартиры, квадратные метры" />
+                <span>м²</span>
+              </label>
+            </div>
+            <div class="presets" role="group" aria-label="Быстрый выбор площади">
+              <button type="button" class="preset" data-area="30">30 м²</button>
+              <button type="button" class="preset active" data-area="42">42 м²</button>
+              <button type="button" class="preset" data-area="60">60 м²</button>
+              <button type="button" class="preset" data-area="80">80 м²</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="block">
+            <legend class="legend"><span class="step-no">02</span> Тип работ</legend>
+            <div class="work-options">
+              <label class="work-opt">
+                <input type="radio" name="work" value="9000" />
+                <span class="wo-card">
+                  <span class="wo-top"><span class="wo-name">Косметический</span><span class="wo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span></span>
+                  <span class="wo-desc">обновление интерьера без перепланировки</span>
+                  <span class="wo-rate">9 000 ₽ / м²</span>
+                </span>
+              </label>
+              <label class="work-opt">
+                <input type="radio" name="work" value="14500" checked />
+                <span class="wo-card">
+                  <span class="wo-top"><span class="wo-name">Капитальный</span><span class="wo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span></span>
+                  <span class="wo-desc">стены, полы, электрика и сантехника</span>
+                  <span class="wo-rate">14 500 ₽ / м²</span>
+                </span>
+              </label>
+              <label class="work-opt">
+                <input type="radio" name="work" value="21000" />
+                <span class="wo-card">
+                  <span class="wo-top"><span class="wo-name">Под ключ</span><span class="wo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span></span>
+                  <span class="wo-desc">максимальный объём работ и контроль на каждом этапе</span>
+                  <span class="wo-rate">21 000 ₽ / м²</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="block">
+            <legend class="legend"><span class="step-no">03</span> Уровень материалов</legend>
+            <div class="mat-options">
+              <label class="mat-opt">
+                <input type="radio" name="materials" value="1" />
+                <span class="mat-pill"><span class="mat-name">Стандарт</span><span class="mat-mult">× 1,0</span></span>
+              </label>
+              <label class="mat-opt">
+                <input type="radio" name="materials" value="1.25" checked />
+                <span class="mat-pill"><span class="mat-name">Комфорт</span><span class="mat-mult">× 1,25</span></span>
+              </label>
+              <label class="mat-opt">
+                <input type="radio" name="materials" value="1.6" />
+                <span class="mat-pill"><span class="mat-name">Премиум</span><span class="mat-mult">× 1,6</span></span>
+              </label>
+            </div>
+          </fieldset>
+        </form>
+
+        <aside class="result" aria-label="Результат расчёта">
+          <p class="result-label">Ориентировочная стоимость</p>
+          <div class="sum" id="sum">0 ₽</div>
+          <div class="result-chips">
+            <span id="chipArea">42 м²</span>
+            <span id="chipWork">Капитальный</span>
+            <span id="chipMat">Комфорт</span>
+          </div>
+          <div class="bar" aria-hidden="true">
+            <i class="bar-works" id="barWorks" style="width: 80%"></i>
+            <i class="bar-materials" id="barMaterials" style="width: 20%"></i>
+          </div>
+          <dl class="breakdown">
+            <div><dt><i class="dot dot-works" aria-hidden="true"></i>Работы</dt><dd id="works">0 ₽</dd></div>
+            <div><dt><i class="dot dot-mat" aria-hidden="true"></i>Материалы</dt><dd id="materials">0 ₽</dd></div>
+            <div><dt>За м²</dt><dd id="perM2">0 ₽</dd></div>
+          </dl>
+          <p class="result-note">Расчёт ориентировочный: точная смета — после осмотра. Демо-данные.</p>
+          <div class="result-actions">
+            <a class="btn btn-primary" href="https://t.me/nnellisaff" target="_blank" rel="noopener noreferrer">
+              Хочу такой калькулятор
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="../index.html#portfolio">Все работы</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>Демо-калькулятор для портфолио: цены и коэффициенты вымышлены.</span>
+      <span>nellisaff · <a href="../index.html">в портфолио</a></span>
+    </footer>
+
+    <script>
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const MIN_AREA = 10;
+      const MAX_AREA = 200;
+      const nf = new Intl.NumberFormat("ru-RU");
+
+      const form = document.getElementById("form");
+      const range = document.getElementById("areaRange");
+      const rangeWrap = document.getElementById("rangeWrap");
+      const input = document.getElementById("areaInput");
+      const areaHint = document.getElementById("areaHint");
+      const sumEl = document.getElementById("sum");
+      const worksEl = document.getElementById("works");
+      const materialsEl = document.getElementById("materials");
+      const perM2El = document.getElementById("perM2");
+      const chipArea = document.getElementById("chipArea");
+      const chipWork = document.getElementById("chipWork");
+      const chipMat = document.getElementById("chipMat");
+      const barWorks = document.getElementById("barWorks");
+      const barMaterials = document.getElementById("barMaterials");
+      const presets = Array.from(document.querySelectorAll(".preset"));
+      const workInputs = Array.from(document.querySelectorAll('input[name="work"]'));
+      const matInputs = Array.from(document.querySelectorAll('input[name="materials"]'));
+
+      const WORK_NAMES = { "9000": "Косметический", "14500": "Капитальный", "21000": "Под ключ" };
+      const MAT_NAMES = { "1": "Стандарт", "1.25": "Комфорт", "1.6": "Премиум" };
+
+      let displayedTotal = 0;
+      let tweenRaf = 0;
+      let lastTotal = 0;
+
+      const money = (value) => nf.format(Math.round(value)) + " ₽";
+
+      function clampArea(value) {
+        const number = Math.round(Number(value));
+        if (!Number.isFinite(number)) return 42;
+        return Math.min(MAX_AREA, Math.max(MIN_AREA, number));
+      }
+
+      function tweenTotal(target) {
+        cancelAnimationFrame(tweenRaf);
+        if (reduceMotion || document.hidden) {
+          displayedTotal = target;
+          sumEl.textContent = money(target);
+          return;
+        }
+        const from = displayedTotal;
+        const start = performance.now();
+        const duration = 380;
+        const step = (now) => {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          displayedTotal = from + (target - from) * eased;
+          sumEl.textContent = money(displayedTotal);
+          if (progress < 1) tweenRaf = requestAnimationFrame(step);
+        };
+        tweenRaf = requestAnimationFrame(step);
+      }
+
+      function getValues() {
+        const area = clampArea(range.value);
+        const work = workInputs.find((el) => el.checked)?.value || "14500";
+        const materials = matInputs.find((el) => el.checked)?.value || "1.25";
+        return { area, work, materials };
+      }
+
+      function update() {
+        const { area, work, materials } = getValues();
+        const workRate = Number(work);
+        const matMult = Number(materials);
+        const works = area * workRate;
+        const total = works * matMult;
+        const matCost = total - works;
+
+        rangeWrap.style.setProperty("--fill", ((area - MIN_AREA) / (MAX_AREA - MIN_AREA)) * 100 + "%");
+        areaHint.textContent = area + " м²";
+
+        presets.forEach((btn) => btn.classList.toggle("active", Number(btn.dataset.area) === area));
+
+        chipArea.textContent = area + " м²";
+        chipWork.textContent = WORK_NAMES[work];
+        chipMat.textContent = MAT_NAMES[materials];
+
+        worksEl.textContent = money(works);
+        materialsEl.textContent = money(matCost);
+        perM2El.textContent = money(total / area);
+
+        const worksShare = Math.round((works / total) * 100);
+        barWorks.style.width = worksShare + "%";
+        barMaterials.style.width = 100 - worksShare + "%";
+
+        if (Math.round(total) !== Math.round(lastTotal)) {
+          sumEl.classList.remove("bump");
+          void sumEl.offsetWidth;
+          sumEl.classList.add("bump");
+        }
+        lastTotal = total;
+        tweenTotal(total);
+      }
+
+      function setArea(value, syncInput = true) {
+        const area = clampArea(value);
+        range.value = String(area);
+        if (syncInput) input.value = String(area);
+        update();
+      }
+
+      range.addEventListener("input", () => setArea(range.value));
+      input.addEventListener("input", () => {
+        if (input.value === "") return;
+        const raw = Number(input.value);
+        if (!Number.isFinite(raw)) return;
+        range.value = String(clampArea(raw));
+        update();
+      });
+      input.addEventListener("change", () => setArea(input.value || range.value));
+      input.addEventListener("blur", () => setArea(input.value || range.value));
+
+      presets.forEach((btn) => {
+        btn.addEventListener("click", () => setArea(btn.dataset.area));
+      });
+
+      workInputs.forEach((el) => el.addEventListener("change", update));
+      matInputs.forEach((el) => el.addEventListener("change", update));
+
+      form.addEventListener("submit", (event) => event.preventDefault());
+
+      update();
+
+      (function () {
+        const root = document.documentElement;
+        const btn = document.getElementById("themeBtn");
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const colors = { dark: "#140d09", light: "#f6ede1" };
+        let theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+
+        function apply(next, persist) {
+          const isLight = next === "light";
+          root.setAttribute("data-theme", isLight ? "light" : "dark");
+          if (btn) {
+            btn.setAttribute("aria-label", isLight ? "Включить тёмную тему" : "Включить светлую тему");
+            btn.title = isLight ? "Тёмная тема" : "Светлая тема";
+          }
+          if (meta) meta.setAttribute("content", isLight ? colors.light : colors.dark);
+          if (persist) {
+            try {
+              localStorage.setItem("nellisaff-theme", isLight ? "light" : "dark");
+            } catch (e) {}
+          }
+        }
+
+        apply(theme, false);
+
+        if (btn) {
+          btn.addEventListener("click", () => {
+            theme = theme === "light" ? "dark" : "light";
+            apply(theme, true);
+          });
+        }
+
+        window.addEventListener("storage", (event) => {
+          if (event.key !== "nellisaff-theme") return;
+          theme = event.newValue === "light" ? "light" : "dark";
+          apply(theme, false);
+        });
+      })();
+    </script>
+  </body>
+</html>
