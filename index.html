@@ -17,11 +17,15 @@
           if (localStorage.getItem("nellisaff-theme") === "light") {
             document.documentElement.setAttribute("data-theme", "light");
           }
+          if (localStorage.getItem("nellisaff-winter") !== "off") {
+            document.documentElement.setAttribute("data-winter", "on");
+          }
         } catch (e) {}
       })();
     </script>
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="winter.css" />
   </head>
   <body>
     <div class="progress" id="progress" aria-hidden="true"></div>
@@ -67,6 +71,23 @@
         </nav>
 
         <div class="header-tools">
+          <button
+            class="winter-btn"
+            id="winterBtn"
+            type="button"
+            aria-label="Выключить зимнее оформление"
+            aria-pressed="true"
+            title="Зимнее оформление"
+          >
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v20" />
+              <path d="m12 5.4-2.4-2.4M12 5.4l2.4-2.4M12 18.6l-2.4 2.4M12 18.6l2.4 2.4" />
+              <path d="m3.4 7 17.2 10M3.4 17 20.6 7" />
+              <path d="m3.4 7 3.2-.3M3.4 7l.3 3.2M20.6 17l-3.2.3M20.6 17l-.3-3.2" />
+              <path d="m3.4 17 3.2.3M3.4 17l.3-3.2M20.6 7l-3.2-.3M20.6 7l-.3 3.2" />
+              <circle cx="12" cy="12" r="2.1" />
+            </svg>
+          </button>
           <button
             class="theme-btn"
             id="themeBtn"
@@ -595,5 +616,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="winter.js"></script>
   </body>
 </html>

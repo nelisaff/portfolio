@@ -637,6 +637,12 @@ html[data-theme="light"] .theme-btn .icon-moon {
   display: grid;
   place-items: center;
   pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(48, 30, 19, 0.86), rgba(19, 11, 7, 0.76));
+  border: 1px solid rgba(255, 190, 120, 0.24);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .orbit-badge > svg {
@@ -646,10 +652,13 @@ html[data-theme="light"] .theme-btn .icon-moon {
   overflow: visible;
 }
 
-  .orbit-text {
-    font-size: 11.4px;
-    letter-spacing: 2.7px;
-  }
+.orbit-text {
+  font-family: var(--font-body);
+  font-size: 10.4px;
+  font-weight: 700;
+  letter-spacing: 2.35px;
+  fill: #ffd39e;
+}
 
 .orbit-core {
   position: absolute;
@@ -2513,6 +2522,11 @@ html.js .reveal.visible {
     height: 16px;
   }
 
+  .orbit-text {
+    font-size: 11.6px;
+    letter-spacing: 2.7px;
+  }
+
   .mock-chat {
     height: 270px;
     padding: 1rem 0.9rem 1.05rem;
@@ -2746,6 +2760,12 @@ html[data-theme="light"] .hero-tags li {
 html[data-theme="light"] .hero-tags li:hover {
   border-color: rgba(201, 80, 15, 0.45);
   color: #8f370c;
+}
+
+html[data-theme="light"] .orbit-badge {
+  background: radial-gradient(circle at 35% 30%, rgba(255, 252, 247, 0.95), rgba(246, 233, 217, 0.9));
+  border-color: rgba(160, 80, 25, 0.25);
+  box-shadow: 0 14px 30px rgba(90, 45, 15, 0.16), inset 0 1px 0 #fff;
 }
 
 html[data-theme="light"] .orbit-text {
