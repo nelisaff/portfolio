@@ -1,5 +1,5 @@
 /* ============================================================
-   ЗИМНЕЕ ОФОРМЛЕНИЕ · гирлянда, верёвочка, снег, сугробы
+   ЗИМНЕЕ ОФОРМЛЕНИЕ · гирлянда, верёвочка и звон колокольчиков
    Подключается поверх style.css и включается атрибутом
    <html data-winter="on"> (ставится в <head> и переключается
    кнопкой-снежинкой в шапке). Без атрибута сайт выглядит как обычно.
@@ -362,94 +362,6 @@ html[data-theme="light"] .winter-hint {
   border-color: rgba(80, 130, 190, 0.4);
 }
 
-/* ---------- снег (canvas в подложке .backdrop, z-index:-1) ----------
-   Слой лежит ПОД контентом: карточки, окна и уведомление его перекрывают,
-   поэтому снег никогда не закрывает текст и интерфейс. */
-
-.winter-canvas {
-  display: none;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
-
-html[data-winter="on"] .winter-canvas {
-  display: block;
-}
-
-/* ---------- сугробы на верхних краях окон и карточек ---------- */
-
-.winter-drifts {
-  display: none;
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 0;
-  z-index: 59;
-  pointer-events: none;
-}
-
-html[data-winter="on"] .winter-drifts {
-  display: block;
-}
-
-.snow-cap {
-  position: absolute;
-  height: 12px;
-  pointer-events: none;
-  border-radius: 999px 999px 8px 8px / 14px 14px 5px 5px;
-  background:
-    radial-gradient(circle 9px at 8% 100%, #ffffff 96%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(circle 12px at 26% 100%, #ffffff 96%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(circle 9px at 45% 100%, #ffffff 96%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(circle 11px at 64% 100%, #ffffff 96%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(circle 10px at 82% 100%, #ffffff 96%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(circle 8px at 95% 100%, #ffffff 96%, rgba(255, 255, 255, 0) 100%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0) 22%, #ffffff 56%, #e6f0ff 100%);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  transform-origin: 50% 100%;
-  transform: scaleY(0.4);
-  opacity: 0.62;
-  filter: drop-shadow(0 3px 4px rgba(8, 15, 30, 0.42));
-  transition: transform 0.8s cubic-bezier(0.18, 1.35, 0.3, 1), opacity 0.4s ease;
-  will-change: transform;
-}
-
-.snow-cap.grown {
-  transform: scaleY(1);
-  opacity: 1;
-}
-
-.snow-cap.wobble {
-  animation: capWobble 0.55s ease-out;
-}
-
-@keyframes capWobble {
-  0% {
-    transform: scaleY(1) translateY(0);
-  }
-  35% {
-    transform: scaleY(1.16) translateY(2px);
-  }
-  70% {
-    transform: scaleY(0.95) translateY(-1px);
-  }
-  100% {
-    transform: scaleY(1) translateY(0);
-  }
-}
-
-/* ---------- светлая тема: сугробы с голубой тенью ---------- */
-
-html[data-theme="light"] .snow-cap {
-  filter: drop-shadow(0 4px 5px rgba(70, 110, 160, 0.25));
-}
-
 /* ---------- мобильная версия ---------- */
 
 @media (max-width: 760px) {
@@ -487,9 +399,5 @@ html[data-theme="light"] .snow-cap {
   .winter-hint,
   html[data-winter="on"] .winter-btn svg {
     animation: none !important;
-  }
-
-  .snow-cap {
-    transition: opacity 0.3s ease;
   }
 }
