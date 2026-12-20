@@ -362,35 +362,22 @@ html[data-theme="light"] .winter-hint {
   border-color: rgba(80, 130, 190, 0.4);
 }
 
-/* ---------- снег (canvas) ---------- */
+/* ---------- снег (canvas в подложке .backdrop, z-index:-1) ----------
+   Слой лежит ПОД контентом: карточки, окна и уведомление его перекрывают,
+   поэтому снег никогда не закрывает текст и интерфейс. */
 
 .winter-canvas {
   display: none;
-  position: fixed;
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 56;
+  z-index: 1;
   pointer-events: none;
 }
 
 html[data-winter="on"] .winter-canvas {
   display: block;
-}
-
-/* ---------- снежный вихрь при дёрганье верёвочки ---------- */
-
-.winter-sweep {
-  position: fixed;
-  inset: -25% -30%;
-  z-index: 57;
-  pointer-events: none;
-  opacity: 0;
-  background:
-    radial-gradient(58% 55% at 50% 50%, rgba(255, 255, 255, 0.96) 0%, rgba(240, 247, 255, 0.8) 36%, rgba(232, 242, 255, 0) 72%),
-    linear-gradient(105deg, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0.86) 47%, rgba(235, 244, 255, 0.62) 55%, rgba(255, 255, 255, 0) 70%);
-  filter: blur(10px);
-  will-change: transform, opacity;
 }
 
 /* ---------- сугробы на верхних краях окон и карточек ---------- */
@@ -412,22 +399,23 @@ html[data-winter="on"] .winter-drifts {
 
 .snow-cap {
   position: absolute;
-  height: 14px;
+  height: 12px;
   pointer-events: none;
-  border-radius: 999px 999px 0 0;
+  border-radius: 999px 999px 8px 8px / 14px 14px 5px 5px;
   background:
-    radial-gradient(circle 12px at 12% 100%, #ffffff 97%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(circle 15px at 34% 100%, #ffffff 97%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(circle 11px at 56% 100%, #ffffff 97%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(circle 14px at 76% 100%, #ffffff 97%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(circle 10px at 92% 100%, #ffffff 97%, rgba(255, 255, 255, 0) 100%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0) 30%, #ffffff 62%);
+    radial-gradient(circle 9px at 8% 100%, #ffffff 96%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle 12px at 26% 100%, #ffffff 96%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle 9px at 45% 100%, #ffffff 96%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle 11px at 64% 100%, #ffffff 96%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle 10px at 82% 100%, #ffffff 96%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle 8px at 95% 100%, #ffffff 96%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 22%, #ffffff 56%, #e6f0ff 100%);
   background-repeat: no-repeat;
   background-size: 100% 100%;
   transform-origin: 50% 100%;
-  transform: scaleY(0.26);
-  opacity: 0.72;
-  filter: drop-shadow(0 4px 5px rgba(8, 15, 30, 0.38));
+  transform: scaleY(0.4);
+  opacity: 0.62;
+  filter: drop-shadow(0 3px 4px rgba(8, 15, 30, 0.42));
   transition: transform 0.8s cubic-bezier(0.18, 1.35, 0.3, 1), opacity 0.4s ease;
   will-change: transform;
 }
